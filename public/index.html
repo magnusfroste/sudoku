@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Dagens sudoku</title>
+<meta name="description" content="Ett nytt sudoku varje dag, i tre storlekar: 4×4 med bilder för de yngsta, 6×6 och 9×9. Gratis, utan inloggning och utan reklam.">
+<link rel="canonical" href="https://sudoku.skolappar.org/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Dagens sudoku">
+<meta property="og:description" content="Ett nytt sudoku varje dag, i tre storlekar: 4×4 med bilder för de yngsta, 6×6 och 9×9. Gratis, utan inloggning och utan reklam.">
+<meta property="og:url" content="https://sudoku.skolappar.org/">
+<meta property="og:image" content="https://sudoku.skolappar.org/og.png">
+<meta property="og:locale" content="sv_SE">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="skolappar:version" content="1">
+<meta name="skolappar:updated" content="2026-12-10">
+<meta name="theme-color" content="#FBF7EF">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="site.webmanifest">
+<link rel="stylesheet" href="styles.css">
+<script src="https://www.skolappar.org/kotten.js" defer></script>
+</head>
+<body>
+
+<!-- Start -->
+<section id="start" class="skarm">
+  <header class="topp">
+    <span class="fyll"></span>
+    <button class="rund" id="las-start" aria-label="Läs upp">🔊</button>
+    <button class="rund ljudknapp" aria-label="Ljud av eller på" aria-pressed="true">🔔</button>
+  </header>
+  <div class="start-in">
+    <h1>Dagens sudoku</h1>
+    <p class="ingress">Ett nytt sudoku varje dag. Välj en storlek och lös det!</p>
+    <p class="dag"><span id="datum"></span><span id="svit" class="svit" hidden></span></p>
+    <ol class="vecka" id="vecka" aria-label="Veckan"></ol>
+    <div class="val" id="val"></div>
+    <div class="ova">
+      <span>Öva:</span>
+      <button class="liten" data-ova="4">Liten</button>
+      <button class="liten" data-ova="6">Mellan</button>
+      <button class="liten" data-ova="9">Stor</button>
+    </div>
+    <p class="for">Förskoleklass–åk 9, matematik. Ett sudoku tar 2–15 minuter.</p>
+    <details class="vuxen">
+      <summary>För dig som är vuxen</summary>
+      <p><strong>Lgr22, matematik, problemlösning:</strong> MA.1-3.6.1 och MA.4-6.6.1 ”Strategier för att lösa matematiska problem i elevnära situationer.” MA.7-9.6.1 ”Strategier för att lösa matematiska problem i olika situationer och inom olika ämnesområden samt värdering av valda strategier och metoder.”</p>
+      <p><strong>Vad appen tränar:</strong> att resonera sig fram med uteslutning – vad kan stå här, när resten av raden, kolumnen och rutan är känd? Liten (4×4 med bilder) passar från förskoleklass, Mellan (6×6) från åk 3 och Stor (9×9) från åk 6 och för vuxna. Måndagens sudoku är veckans lättaste och söndagens det klurigaste. Alla går att lösa utan att gissa.</p>
+      <p><strong>Hur den fungerar:</strong> alla får samma sudoku samma dag. Ett fel svar får ett kryss och appen visar var samma bild eller siffra redan finns – barnet provar igen så många gånger det vill. Ledtråden visar först var man ska titta och först sedan svaret. Allt fungerar med ljudet avstängt. Dagar i rad och resultat sparas bara på den här enheten. Knappen Dela öppnar enhetens egen delning med resultatet som text; inget skickas om ingen väljer det.</p>
+      <p><strong>Credits:</strong> <span id="rosten" lang="en">Voice: OmniVoice (k2-fsa, CC BY-NC). Built with Higgs Materials licensed from Boson AI USA, Inc., Copyright Boson AI USA, Inc., All Rights Reserved and Meta Llama 3 licensed under the Meta Llama 3 Community License, Copyright Meta Platforms, Inc., All Rights Reserved.</span> Bilderna i Liten är enhetens egna emoji.</p>
+      <p>Inga konton, ingen reklam, inga uppgifter om barn.</p>
+      <p class="version"></p>
+    </details>
+    <p class="fot"><span class="version"></span> · <span>Röst: OmniVoice · CC BY-NC</span></p>
+  </div>
+</section>
+
+<!-- Play -->
+<section id="spel" class="skarm" hidden>
+  <header class="topp">
+    <button class="hem" id="hem" aria-label="Tillbaka till start">← <span class="ord">Hem</span></button>
+    <span class="titel" id="titel"></span>
+    <span class="fyll"></span>
+    <span class="klocka" id="klocka" hidden></span>
+    <button class="rund" id="las" aria-label="Så spelar du">🔊</button>
+    <button class="rund ljudknapp" aria-label="Ljud av eller på" aria-pressed="true">🔔</button>
+  </header>
+  <main class="yta" id="yta">
+    <div class="brade" id="brade" role="grid" aria-label="Sudoku"></div>
+    <aside class="sida" id="sida">
+      <p class="rad" id="rad" aria-live="polite"></p>
+      <div id="spelar">
+        <div class="pad" id="pad"></div>
+        <div class="verktyg">
+          <button class="verk" id="ledtrad"><span aria-hidden="true">💡</span> <span id="ledtrad-text">Ledtråd</span></button>
+          <button class="verk" id="sudda"><span aria-hidden="true">⌫</span> Sudda</button>
+          <button class="verk" id="anteckna" aria-pressed="false"><span aria-hidden="true">✏️</span> Anteckna</button>
+        </div>
+      </div>
+      <div id="klart" class="klart" hidden>
+        <img src="kotten-jublar.svg" alt="" width="84" height="84">
+        <div>
+          <p class="stjarnor" id="stjarnor"></p>
+          <p class="summa" id="summa"></p>
+          <p class="summa" id="imorgon"></p>
+        </div>
+        <div class="klart-knappar">
+          <button class="stor" id="dela">Dela resultatet</button>
+          <button class="verk" id="ett-till"></button>
+          <button class="verk" id="hem2">Hem</button>
+        </div>
+      </div>
+    </aside>
+  </main>
+</section>
+
+<script src="rader.js"></script>
+<script src="ljud/lines.js"></script>
+<script src="ljud/rosten.js"></script>
+<script src="sudoku.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
