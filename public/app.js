@@ -4,7 +4,7 @@
 (function () {
   'use strict';
 
-  var VERSION = 1, UPPDATERAD = '2026-12-10';      // keep in step with the two meta tags in index.html
+  var VERSION = 2, UPPDATERAD = '2026-12-11';      // keep in step with the two meta tags in index.html
   var ADRESS = 'https://sudoku.skolappar.org';
   var NAMN = { 4: 'Liten', 6: 'Mellan', 9: 'Stor' };
   var VAD = { 4: '4 × 4 · med bilder', 6: '6 × 6 · siffrorna 1–6', 9: '9 × 9 · siffrorna 1–9' };

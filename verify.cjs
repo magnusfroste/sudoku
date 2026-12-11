@@ -52,8 +52,8 @@ async function knappar(p, var_, min) {    // every button that shows is big enou
   for (const s of [...window.BILDER, window.BILDER_JUL]) ok(s.b.length === 4 && new Set(s.b.map(x => x[0])).size === 4, 'fyra olika bilder i ' + s.namn);
   const allt = ['index.html', 'app.js', 'sudoku.js', 'rader.js', 'ljud/rosten.js'].map(las).join('\n');
   ok(!/speechSynthesis|SpeechSynthesisUtterance/.test(allt.replace(/\/\*[\s\S]*?\*\//g, '')), 'ingen talsyntes');
-  const ut = (allt.match(/https?:\/\/[^\s"'<>)]+/g) || []).filter(u => !/^https:\/\/(sudoku\.skolappar\.org|www\.skolappar\.org\/kotten\.js)/.test(u));
-  ok(!ut.length, 'inga adresser ut ur appen: ' + ut.join(' '));
+  const ut = (allt.match(/https?:\/\/[^\s"'<>)]+/g) || []).filter(u => !/^https:\/\/(sudoku\.skolappar\.org|www\.skolappar\.org\/kotten\.js|www\.skolappar\.org\/app\/sudoku)/.test(u));
+  ok(!ut.length, 'inga adresser ut ur appen (utom sidan i katalogen): ' + ut.join(' '));
   delete global.window;
 })();
 
